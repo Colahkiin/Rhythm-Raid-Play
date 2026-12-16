@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e22">
+  <meta name="description" content="Read the boss, dodge on the beat and survive the song. Play Rhythm Raid with your own music, processed on this device.">
+  <title>Rhythm Raid · v0.11</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23091028' d='M0 0H40V40H0z'/%3E%3Cpath fill='none' stroke='%2362ecdc' stroke-width='3' d='M20 3L37 20 20 37 3 20Z M2 20H13L17 13 22 26 26 20H38'/%3E%3C/svg%3E">
+  <link rel="license" href="notices.txt">
+  <style>
+    *{box-sizing:border-box}body,html{background:#080e22;margin:0;height:100%;overflow:hidden;color:#f6fbff;font-family:system-ui,sans-serif}
+    canvas{display:block;outline:none;touch-action:none} [hidden]{display:none!important}
+    #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 65%,#193158,#080e22 72%);text-align:center;padding:1em}
+    h1{font-size:clamp(2rem,6vw,4.75rem);font-weight:900;letter-spacing:.03em;margin:.3em 0}
+    #label{font-size:1rem;color:#afc2da;font-weight:600;max-width:36em}
+    progress{width:min(74vw,24rem);height:6px;accent-color:#62ecdc}
+    #choose{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:#62ecdc;border:1px solid white;color:#08162f;font:bold 1.1rem system-ui;padding:.8rem 1.8rem;cursor:pointer}
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Rhythm Raid. Enter to play the click trial or O to choose your music.">Enable WebGL 2 to play.</canvas>
+  <div id="loading" role="status">
+    <svg width="88" height="88" viewBox="0 0 60 60" fill="none" stroke="#62ecdc" stroke-width="4" aria-hidden="true"><path d="M30 4L56 30 30 56 4 30Z M0 30H18L25 17 33 42 39 30H60"/></svg>
+    <h1>RHYTHM RAID</h1>
+    <progress id="meter" max="1" aria-label="Loading game"></progress>
+    <p id="label">Loading v0.11</p>
+  </div>
+  <input id="song" type="file" accept="audio/*,.flac,.wav,.mp3,.alac,.aac,.m4a,.m4b,.ogg,.oga,.opus,.aif,.aiff,.aifc,.webm,.mp4" hidden>
+  <button id="choose" hidden>Choose a local song</button>
+  <script src="audio.js"></script>
+  <script src="index.js"></script>
+  <script>
+    const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":109748,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+    const loading = document.querySelector('#loading');
+    const meter = document.querySelector('#meter');
+    const label = document.querySelector('#label');
+    function showError(message) {
+      meter.hidden = true;
+      label.textContent = message;
+    }
+    const missing = Engine.getMissingFeatures({threads:false});
+    if (missing.length) {
+      showError('This browser needs ' + missing.join(', ') + ' to run Rhythm Raid.');
+    } else {
+      engine.startGame({onProgress(current, total) {
+        if (total > 0) {
+          meter.value = current / total;
+          label.textContent = current >= total ? 'Preparing the arena' : 'Loading v0.11   ·   '+Math.floor(100 * meter.value)+'%';
+        }
+      }}).then(() => {
+        loading.hidden = true;
+        document.querySelector('canvas').focus();
+      }).catch(error => {
+        showError('Game could not start. Reload the page in a WebGL 2 browser.');
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>
+
