@@ -1,62 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080e22">
-  <meta name="description" content="Read the boss, dodge on the beat and survive the song. Play Rhythm Raid with your own music, processed on this device.">
-  <title>Rhythm Raid · v0.11</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23091028' d='M0 0H40V40H0z'/%3E%3Cpath fill='none' stroke='%2362ecdc' stroke-width='3' d='M20 3L37 20 20 37 3 20Z M2 20H13L17 13 22 26 26 20H38'/%3E%3C/svg%3E">
-  <link rel="license" href="notices.txt">
-  <style>
-    *{box-sizing:border-box}body,html{background:#080e22;margin:0;height:100%;overflow:hidden;color:#f6fbff;font-family:system-ui,sans-serif}
-    canvas{display:block;outline:none;touch-action:none} [hidden]{display:none!important}
-    #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 65%,#193158,#080e22 72%);text-align:center;padding:1em}
-    h1{font-size:clamp(2rem,6vw,4.75rem);font-weight:900;letter-spacing:.03em;margin:.3em 0}
-    #label{font-size:1rem;color:#afc2da;font-weight:600;max-width:36em}
-    progress{width:min(74vw,24rem);height:6px;accent-color:#62ecdc}
-    #choose{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:#62ecdc;border:1px solid white;color:#08162f;font:bold 1.1rem system-ui;padding:.8rem 1.8rem;cursor:pointer}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b1d">
+  <title>Rhythm Raid — Windows demo</title>
+  <meta name="description" content="Turn your music into a boss fight. Watch the trailers, see the four defenses in action and download the Rhythm Raid demo for Windows.">
+  <meta property="og:title" content="Rhythm Raid">
+  <meta property="og:description" content="A single-player rhythm game where every song becomes a raid. Try the free Windows demo.">
+  <meta property="og:image" content="https://colahkiin.github.io/Rhythm-Raid-Play/media/asterion.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="media/asterion.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="showcase.js"></script>
 </head>
-<body>
-  <canvas id="canvas" tabindex="0" aria-label="Rhythm Raid. Enter to play the click trial or O to choose your music.">Enable WebGL 2 to play.</canvas>
-  <div id="loading" role="status">
-    <svg width="88" height="88" viewBox="0 0 60 60" fill="none" stroke="#62ecdc" stroke-width="4" aria-hidden="true"><path d="M30 4L56 30 30 56 4 30Z M0 30H18L25 17 33 42 39 30H60"/></svg>
-    <h1>RHYTHM RAID</h1>
-    <progress id="meter" max="1" aria-label="Loading game"></progress>
-    <p id="label">Loading v0.11</p>
-  </div>
-  <input id="song" type="file" accept="audio/*,.flac,.wav,.mp3,.alac,.aac,.m4a,.m4b,.ogg,.oga,.opus,.aif,.aiff,.aifc,.webm,.mp4" hidden>
-  <button id="choose" hidden>Choose a local song</button>
-  <script src="audio.js"></script>
-  <script src="index.js"></script>
-  <script>
-    const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":109748,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-    const loading = document.querySelector('#loading');
-    const meter = document.querySelector('#meter');
-    const label = document.querySelector('#label');
-    function showError(message) {
-      meter.hidden = true;
-      label.textContent = message;
-    }
-    const missing = Engine.getMissingFeatures({threads:false});
-    if (missing.length) {
-      showError('This browser needs ' + missing.join(', ') + ' to run Rhythm Raid.');
-    } else {
-      engine.startGame({onProgress(current, total) {
-        if (total > 0) {
-          meter.value = current / total;
-          label.textContent = current >= total ? 'Preparing the arena' : 'Loading v0.11   ·   '+Math.floor(100 * meter.value)+'%';
-        }
-      }}).then(() => {
-        loading.hidden = true;
-        document.querySelector('canvas').focus();
-      }).catch(error => {
-        showError('Game could not start. Reload the page in a WebGL 2 browser.');
-        console.error(error);
-      });
-    }
-  </script>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-13 5v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="windows" viewBox="0 0 20 20"><path d="M0 0h9.2v9.2H0zM10.8 0H20v9.2h-9.2zM0 10.8h9.2V20H0zm10.8 0H20V20h-9.2z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></symbol>
+    <symbol id="wave" viewBox="0 0 32 28"><path d="M0 11h4v6H0zm7-6h4v18H7zm7-5h4v28h-4zm7 7h4v14h-4zm7 4h4v6h-4z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" stroke-width="2.5" stroke="currentColor" fill="none"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5" stroke-width="2.3" stroke="currentColor" fill="none"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="32">Rhythm Raid</a>
+      <nav aria-label="Main"><a href="#trailers">Trailers</a><a href="#screenshots">Screenshots</a><a href="#guide">How to play</a></nav>
+      <a class="button mini" href="https://github.com/Colahkiin/Rhythm-Raid-Play/releases/download/v0.11/Rhythm-Raid-v0.11-Windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>Download<span> demo</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Rhythm Raid for Windows">
+      <div class="scene"></div>
+      <div class="wrap">
+        <div class="intro">
+          <h1><img src="title.svg" width="532" height="252" alt="Rhythm Raid"></h1>
+          <p>Turn your music into a boss fight.<br>Dodge, shield, parry and heal to the beat.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Colahkiin/Rhythm-Raid-Play/releases/download/v0.11/Rhythm-Raid-v0.11-Windows-x64.zip"><svg aria-hidden="true"><use href="#windows"/></svg>Download demo</a>
+            <a class="button ghost" href="media/raid-trailer.mp4" data-watch="0"><svg aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
+          </div>
+          <div class="details">Windows x64 <i></i> v0.11 <i></i> ZIP &middot; <span id="size">79 MB</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="trailers">
+      <h2><svg aria-hidden="true"><use href="#wave"/></svg>Trailers</h2>
+      <div class="videos">
+        <a class="clip" href="media/raid-trailer.mp4" data-watch="0">
+          <div class="still"><img src="media/poster.png" width="1280" height="720" alt="">
+            <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><time datetime="PT24S">0:24</time></div>
+          <h3>Demo trailer</h3>
+        </a>
+        <a class="clip" href="media/song.mp4" data-watch="1">
+          <div class="still"><img src="media/song.png" width="1280" height="720" alt="">
+            <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><time datetime="PT28S">0:28</time></div>
+          <h3>Play your own music</h3>
+        </a>
+        <a class="clip" href="media/trial.mp4" data-watch="2">
+          <div class="still"><img src="media/deflect.png" width="1280" height="720" alt="">
+            <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><time datetime="PT43S">0:43</time></div>
+          <h3>Full trial <span> / </span> 120 BPM</h3>
+        </a>
+      </div>
+    </section>
+    <section class="wrap block" id="screenshots">
+      <h2><svg aria-hidden="true"><use href="#wave"/></svg>Screenshots</h2>
+      <div class="shots">
+        <a class="still" href="media/dash.png"><img src="media/dash.png" alt="Dodge in the direction of the yellow arrows" width="1280" height="720" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a class="still" href="media/shield.png"><img src="media/shield.png" alt="Keep the red shield raised until the hold ends" width="1280" height="720" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a class="still" href="media/parry.png"><img src="media/parry.png" alt="Time a parry as the blue rings meet" width="1280" height="720" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a class="still" href="media/heal.png"><img src="media/heal.png" alt="Heal on every beat of the green burst" width="1280" height="720" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap block" id="guide">
+      <h2><svg aria-hidden="true"><use href="#wave"/></svg>How to play</h2>
+      <p class="copy">Start with the 40-second trial or drop a song onto the title screen. Your attacks are automatic. Watch Asterion’s signals and defend when the rings meet. Survive the last beat to win.</p>
+      <div class="moves">
+        <article><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7 7-7 7 3 3 10-10L5 2zm8 0 7 7-7 7 3 3 10-10L13 2z"/></svg>Dodge</h3><p>Tap the direction shown.</p><kbd>WASD</kbd> or D-pad</article>
+        <article><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 2 5v6q0 6 10 12 10-6 10-12V5zm0 4 6 2v4q0 4-6 8z" fill-rule="evenodd"/></svg>Shield</h3><p>Hold through the impact.</p><kbd>L</kbd> or X</article>
+        <article><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3zm0 7-1.7 3.3L7 12l3.3 1.7L12 17l1.7-3.3L17 12l-3.3-1.7z" fill-rule="evenodd"/></svg>Parry</h3><p>Tap once on the beat.</p><kbd>;</kbd> or A</article>
+        <article><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1h8v7h7v8h-7v7H8v-7H1V8h7z"/></svg>Heal</h3><p>Tap on each green pulse.</p><kbd>'</kbd> or B</article>
+      </div>
+      <div class="faq">
+        <details><summary>How do I start the demo?</summary><p>Download the ZIP on a Windows x64 PC. Extract the entire folder and run <strong>Rhythm Raid.exe</strong>. Keep the audio folder beside it. Press Enter to start, Esc to pause and R to retry. Use F2 at the title to rebind keys or adjust timing. The demo is unsigned.</p></details>
+        <details><summary>Can I play my own music?</summary><p>Yes. Choose <strong>Open Song</strong> or press O and select one local file. Try MP3, FLAC, WAV, Apple Lossless in M4A, AAC, Ogg Vorbis, Opus or AIFF. Use unprotected songs from 8 seconds to 15 minutes, up to 256 MiB. A steady pulse works best. The demo analyzes audio on your computer and leaves the original file unchanged.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="27">Rhythm Raid</a>
+    <a href="#top">Back to top ↑</a>
+    <a class="button mini" href="https://github.com/Colahkiin/Rhythm-Raid-Play/releases/download/v0.11/Rhythm-Raid-v0.11-Windows-x64.zip"><svg aria-hidden="true"><use href="#download"/></svg>Download<span> demo</span></a>
+  </div></footer>
+  <dialog aria-labelledby="caption">
+    <div class="viewer">
+      <div class="toolbar"><strong id="caption"></strong><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+      <div class="display"></div>
+      <div class="pager">
+        <button aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span aria-live="polite"></span>
+        <button aria-label="Next screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
-

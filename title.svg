@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 76 36" role="img" aria-label="Rhythm Raid">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".56" stop-color="#fffdf1"/><stop offset=".56" stop-color="#e2e1ff"/><stop offset="1" stop-color="#c6c1fb"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#fff698"/><stop offset=".1" stop-color="#ffda50"/><stop offset=".53" stop-color="#ffae2f"/><stop offset=".53" stop-color="#ff8529"/><stop offset="1" stop-color="#ff5440"/>
+    </linearGradient>
+    <path id="r" fill-rule="evenodd" d="M0 0H9V1H10V2H11V7H10V8H9V9H10V10H11V13H7V10H6V9H4V13H0ZM4 3V6H7V3Z"/>
+    <path id="h" d="M0 0H4V5H7V0H11V13H7V8H4V13H0Z"/>
+    <g id="rhythm">
+      <use xlink:href="#r"/>
+      <use x="12" xlink:href="#h"/>
+      <path transform="translate(24)" d="M0 0H4V5H7V0H11V6H10V7H9V8H7.5V13H3.5V8H2V7H1V6H0Z"/>
+      <path transform="translate(36)" d="M0 0H11V3.5H7.5V13H3.5V3.5H0Z"/>
+      <use x="48" xlink:href="#h"/>
+      <path transform="translate(60)" d="M0 0H4V2H5V4H6.5V2H7.5V0H11.5V13H8V7H7V9H4.5V7H3.5V13H0Z"/>
+    </g>
+    <g id="raid" fill-rule="evenodd">
+      <use xlink:href="#r"/>
+      <path transform="translate(12)" d="M0 2H1V1H2V0H9V1H10V2H11V13H7V9H4V13H0ZM4 3V6H7V3Z"/>
+      <path transform="translate(24)" d="M0 0H5V13H0Z"/>
+      <path transform="translate(30)" d="M0 0H8V1H10V2H11V11H10V12H8V13H0ZM4 3V10H7V3Z"/>
+    </g>
+    <path id="wing" d="M0 4H11V7H8V6H5V5H0ZM3 8H11V10H8V9H3ZM7 11H11V13H10V12H7Z"/>
+  </defs>
+  <g transform="translate(4 1) skewX(-6)">
+    <g fill="#100c2d" stroke="#100c2d" stroke-width="1.6">
+      <use xlink:href="#rhythm"/><use y="1.7" xlink:href="#rhythm"/>
+    </g>
+    <use y="1.5" fill="#674ba1" xlink:href="#rhythm"/>
+    <use fill="url(#ice)" xlink:href="#rhythm"/>
+    <g transform="translate(12 16) scale(1.16)">
+      <g fill="#190e2f" stroke="#190e2f" stroke-width="1.6">
+        <use xlink:href="#raid"/><use y="1.6" xlink:href="#raid"/>
+      </g>
+      <use y="1.4" fill="#b42a43" xlink:href="#raid"/>
+      <use fill="url(#fire)" xlink:href="#raid"/>
+    </g>
+    <g fill="url(#fire)">
+      <use y="16" xlink:href="#wing"/>
+      <use transform="translate(71.5 16) scale(-1 1)" xlink:href="#wing"/>
+    </g>
+  </g>
+</svg>
