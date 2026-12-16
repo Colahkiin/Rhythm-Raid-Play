@@ -26,7 +26,6 @@ function watch(i) {
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
-  video.autoplay = true;
   video.poster = trailers[i].querySelector('img').src;
   video.src = trailers[i].href;
   video.addEventListener('error', () => {
@@ -39,6 +38,9 @@ function watch(i) {
     display.replaceChildren(link);
   });
   show(video, trailers[i].querySelector('h3').textContent, false);
+  // Request playback inside the click while the browser still has user activation.
+  // Native controls remain available when the user's device requires another tap.
+  video.play().catch(() => {});
 }
 
 // Retain direct links for browsers without dialog support and for opening in a new tab.
